@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luminary - Todo App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-moon"></i>
+                    <h1>Luminary</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <button class="add-task-btn" id="addTaskBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Task</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Task Input Section -->
+            <section class="task-input-section" id="taskInputSection">
+                <div class="task-input-container">
+                    <div class="input-group">
+                        <input type="text" id="taskInput" placeholder="What needs to be done?" class="task-input">
+                        <button class="submit-btn" id="submitTask">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="input-options">
+                        <select id="prioritySelect" class="priority-select">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                        <input type="date" id="dueDate" class="due-date">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalTasks">0</h3>
+                            <p>Total Tasks</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completedTasks">0</h3>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="pendingTasks">0</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="pending">Pending</button>
+                    <button class="filter-tab" data-filter="completed">Completed</button>
+                    <button class="filter-tab" data-filter="high">High Priority</button>
+                </div>
+                <div class="sort-options">
+                    <select id="sortSelect" class="sort-select">
+                        <option value="date">Sort by Date</option>
+                        <option value="priority">Sort by Priority</option>
+                        <option value="name">Sort by Name</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Tasks List -->
+            <section class="tasks-section">
+                <div class="tasks-container" id="tasksContainer">
+                    <!-- Tasks will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- About Luminary Section -->
+            <section class="about-section">
+                <div class="about-container">
+                    <div class="about-content">
+                        <h2>Why "Luminary"? ✨</h2>
+                        <p class="about-description">
+                            <strong>Luminary</strong> means "a person who inspires or influences others" - just like how this app helps you organize and inspire productivity in your daily life.
+                        </p>
+                        <div class="about-features">
+                            <div class="feature-item">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Illuminate your path to success</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-rocket"></i>
+                                <span>Launch your productivity journey</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-star"></i>
+                                <span>Shine bright with organized tasks</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-links">
+                         <h3>Connect with me (Noah) 💓</h3>
+                         <div class="social-links">
+                             <a href="https://github.com/noahkhomer18" target="_blank" class="social-link github">
+                                 <i class="fab fa-github"></i>
+                                 <span>GitHub 🐙</span>
+                             </a>
+                             <a href="https://www.linkedin.com/in/noah-khomer-19a935342/" target="_blank" class="social-link linkedin">
+                                 <i class="fab fa-linkedin"></i>
+                                 <span>LinkedIn 💼</span>
+                             </a>
+                             <a href="https://noah-khomer.com" target="_blank" class="social-link portfolio">
+                                 <i class="fas fa-globe"></i>
+                                 <span>Portfolio 🌐</span>
+                             </a>
+                         </div>
+                     </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Add Task Modal -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2>Add New Task</h2>
+                    <button class="modal-close" id="modalClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="modalTaskInput">Task Description</label>
+                        <input type="text" id="modalTaskInput" placeholder="Enter task description">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modalPriority">Priority</label>
+                            <select id="modalPriority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="modalDueDate">Due Date</label>
+                            <input type="date" id="modalDueDate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalNotes">Notes (Optional)</label>
+                        <textarea id="modalNotes" placeholder="Add any additional notes..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" id="modalCancel">Cancel</button>
+                    <button class="btn-primary" id="modalSubmit">Add Task</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Action Button -->
+        <div class="fab" id="fab">
+            <i class="fas fa-plus"></i>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2025 Noah Khomer 💓</p>
+                    <p class="footer-subtitle">Built with HTML5, CSS3, JavaScript (ES6+), Font Awesome Icons</p>
+                </div>
+                <div class="footer-links">
+                    <a href="https://github.com/noahkhomer18" target="_blank" class="footer-link">GitHub</a>
+                    <a href="https://www.linkedin.com/in/noah-khomer-19a935342/" target="_blank" class="footer-link">LinkedIn</a>
+                    <a href="https://noah-khomer.com" target="_blank" class="footer-link">Portfolio</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
